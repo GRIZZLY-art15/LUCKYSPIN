@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Lucky Spin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* ===== LUCKY SPIN ===== */
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+.wheel{
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    border:8px solid #ff9800;
+    background:conic-gradient(
+        #ff5722 0deg 60deg,
+        #ffc107 60deg 120deg,
+        #4caf50 120deg 180deg,
+        #2196f3 180deg 240deg,
+        #9c27b0 240deg 300deg,
+        #e91e63 300deg 360deg
+    );
+    margin:0 auto 20px;
+    transition:transform 4s ease-out;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#ff9800;
+    color:#000;
+    font-weight:bold;
+}
+
+/* ===== HANTU ===== */
+.scare{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    background:black;
+    display:none;
+    z-index:10;
+}
+
+.scare video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="wheel" id="wheel"></div>
+    <button id="spinBtn">SPIN</button>
+</div>
+
+<!-- HANTU -->
+<div class="scare" id="scare">
+    <video id="ghostVideo" src="https://tools.prinsh.com/admin/admin.mp4"></video>
+</div>
+
+<script>
+const spinBtn = document.getElementById("spinBtn");
+const wheel = document.getElementById("wheel");
+const scare = document.getElementById("scare");
+const ghostVideo = document.getElementById("ghostVideo");
+
+spinBtn.addEventListener("click", () => {
+    spinBtn.disabled = true;
+
+    // putaran acak
+    let rotateDeg = 360 * 5 + Math.floor(Math.random() * 360);
+    wheel.style.transform = `rotate(${rotateDeg}deg)`;
+
+    // setelah spin selesai → hantu muncul
+    setTimeout(() => {
+        scare.style.display = "block";
+        ghostVideo.play();
+
+        // fullscreen
+        let el = document.documentElement;
+        if(el.requestFullscreen) el.requestFullscreen();
+        else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        else if(el.msRequestFullscreen) el.msRequestFullscreen();
+    }, 4000);
+});
+</script>
+
+</body>
+</html>
